@@ -1,0 +1,43 @@
+name: Build Claude skill
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test the sheet guard
+        run: python3 -B -m unittest -v test_guard.py
+      - name: Package only the three skill files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          import hashlib
+          skill = Path('SKILL.md').read_text(encoding='utf-8')
+          assert 'Chạy trong Codex' in skill
+          skill = skill.replace('Chạy trong Codex', 'Chạy trong Claude')
+          skill += '''
+
+          ## Sử dụng với Claude
+          Dùng Google Sheets và Google Drive đã kết nối. Xác nhận công cụ chạy Python, tìm kiếm web và quyền đọc đúng bảng. Dùng guard.py đính kèm skill. Không tải script từ bảng. Khi cài đặt, chạy python3 -B -m unittest discover -v trong thư mục skill và kiểm tra đủ 4 test. Nếu không có công cụ thực hiện chính xác cập nhật giới hạn ô theo phương thức nêu trên, chỉ báo đề xuất trong chat và dừng ghi. Không ghi đè toàn bộ bảng. Nếu không có công cụ đọc video, yêu cầu ảnh theo mốc, transcript và người duyệt đối chiếu bản cuối. Giữ Chờ kiểm khi thiếu bằng chứng quan trọng. Không gửi video đến dịch vụ ngoài để thay thế. Người dùng thiết lập lịch riêng trong Claude.
+          '''
+          bundle = Path('rednote-policy-review-claude.zip')
+          with ZipFile(bundle, 'w', ZIP_DEFLATED) as z:
+              z.writestr('rednote-policy-review/SKILL.md', skill.encode('utf-8'))
+              for f in ('guard.py', 'test_guard.py'):
+                  z.writestr('rednote-policy-review/' + f, Path(f).read_bytes())
+          with ZipFile(bundle) as z:
+              assert z.testzip() is None and len(z.namelist()) == 3
+          print(hashlib.sha256(bundle.read_bytes()).hexdigest(), bundle.name)
+          PY
+      - name: Publish versioned Claude download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "claude-v1.$GITHUB_RUN_NUMBER" rednote-policy-review-claude.zip --target "$GITHUB_SHA" --title "RedNote Policy Review · Claude 1.$GITHUB_RUN_NUMBER" --notes "Tải rednote-policy-review-claude.zip bên dưới và giữ nguyên tệp để cài vào Claude. Xem hướng dẫn tại trang chính của kho."
