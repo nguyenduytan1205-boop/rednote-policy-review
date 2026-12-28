@@ -1,8 +1,22 @@
 # RedNote Policy Review
 
-Skill cho Codex để kiểm tra lịch nội dung RedNote, hỗ trợ tiếng Việt, Trung, Anh và Malay. Dùng cho đội mỹ phẩm Malaysia. Kết quả chỉ là đánh giá trước khi đăng. Người duyệt vẫn giữ quyền quyết định.
+Skill cho Claude và Codex để kiểm tra lịch nội dung RedNote, hỗ trợ tiếng Việt, Trung, Anh và Malay. Dùng cho đội mỹ phẩm Malaysia. Kết quả chỉ là đánh giá trước khi đăng. Người duyệt vẫn giữ quyền quyết định.
 
-## Bắt đầu
+## Dùng Claude · Bắt đầu ở đây
+
+[**1. Tải bộ cài Claude (.zip)**](https://github.com/nguyenduytan1205-boop/rednote-policy-review/releases/download/claude-v1.1/rednote-policy-review-claude.zip) · [**2. Mở hướng dẫn 7 bước bằng tiếng Việt**](./Huong-dan-Claude-RedNote.md)
+
+Giữ nguyên tệp **rednote-policy-review-claude.zip**. Vào [Claude Plugins](https://claude.ai/plugins) → **Add → Upload plugin** và chọn tệp này. Nếu dùng giao diện **Customize**, mở **Skills → + → Create skill → Upload a skill**. Nút **Code → Download ZIP** chỉ dành cho người cần toàn bộ mã nguồn.
+
+| Bạn muốn làm gì? | Làm theo hướng dẫn |
+|---|---|
+| Xem kết quả trong chat | Bước 1–4, chạy thử chỉ đọc trên bản sao |
+| Ghi kết quả vào Google Sheets | Bước 5, thử đúng một dòng và giữ ghi chú cũ |
+| Duyệt tự động | Bước 6, chọn 16:00 Việt Nam (17:00 Malaysia) thứ Hai đến thứ Bảy |
+
+Mỗi bảng chỉ nên có một lịch ghi P–Q. Nếu chưa mở được video hoặc chưa nghe được lời thoại, giữ **Chờ kiểm**. Skill không tự đăng bài. Chỉ gửi link Google Sheets trong kênh riêng của đội.
+
+## Dùng Codex
 
 1. Tải ZIP từ **Code → Download ZIP** trên GitHub, giải nén và đặt thư mục chứa SKILL.md, guard.py vào thư mục dự án với tên rednote-policy-review. Cần Python 3.9+, Codex có tìm kiếm web, Google Drive/Sheets và công cụ xem video, đọc âm thanh hoặc chép lời.
 2. Kết nối Google Drive của bạn. Cấp quyền xem tư liệu và quyền sửa bảng cho tài khoản thực thi. Giữ link, thông tin khách và khóa truy cập ngoài kho GitHub. Bản tải về không tự cấp quyền hoặc kích hoạt lịch.
@@ -15,6 +29,8 @@ Skill cho Codex để kiểm tra lịch nội dung RedNote, hỗ trợ tiếng V
 > Lúc 16:00 giờ Việt Nam từ thứ Hai tới thứ Bảy, đọc rednote-policy-review/SKILL.md, duyệt LINK_RIENG theo chính sách hiện hành. Cho phép chỉ ghi P và Q trong Lịch nội dung, kiểm tra lại kết quả và báo lỗi trong chat. Không tự đăng bài.
 
 Đảm bảo Codex có thể truy cập thư mục, kết nối và lịch khi đến giờ chạy. Lịch kiểm tra một lần mỗi ngày chạy. Bài thêm sau giờ kiểm sẽ chờ lượt tiếp theo. Nếu cần, yêu cầu chạy thủ công trước giờ đăng.
+
+<a id="maubang"></a>
 
 ## Mẫu bảng
 
